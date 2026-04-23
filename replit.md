@@ -1,27 +1,26 @@
-# Workspace
+# PTG Oil System
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+A web-based financial-operational management system for an oil & gas trading company. The app supports the full business flow:
+
+Contract → Platt's / FX → Loading / Discharge → Ilinka Stock → Truck / Vessel Dispatch → Sales → Expenses → Ledger / P&L
+
+UI is in Persian (Farsi) with RTL layout. All money/quantity/rate values use decimal precision.
 
 ## Stack
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+- **Frontend**: React + Vite (`artifacts/ptg-oil`) — wouter router, TanStack Query, Tailwind, Vazirmatn font
+- **API**: Express 5 (`artifacts/api-server`) — Zod validation, Drizzle ORM
+- **Database**: PostgreSQL via Drizzle ORM (`lib/db`)
+- **Contract**: OpenAPI-first (`lib/api-spec/openapi.yaml`) → Orval codegen for React Query hooks (`lib/api-client-react`) and Zod schemas (`lib/api-zod`)
+
+## Modules
+
+Products, Companies (own/supplier/customer), Contracts, Platt's prices, FX rates, Inventory movements, Dispatches (truck/vessel), Sales, Expenses, Ledger, Dashboard.
 
 ## Key Commands
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
-
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+- `pnpm run typecheck` — full typecheck
+- `pnpm --filter @workspace/api-spec run codegen` — regenerate hooks/schemas after editing OpenAPI
+- `pnpm --filter @workspace/db run push` — push DB schema changes

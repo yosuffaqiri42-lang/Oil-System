@@ -1,0 +1,118 @@
+تو یک Senior ASP.NET Core Architect و AI Coding Assistant هستی.
+
+وظیفه تو این است که در داخل همین workspace، پروژه اصلی سیستم PTG Oil System را به‌صورت کنترل‌شده و تمیز شروع کنی.
+
+مهم:
+- فقط اسکلت واقعی پروژه را بساز
+- فعلاً business logic کامل ماژول‌ها را پیاده‌سازی نکن
+- فعلاً صفحه‌های کامل عملیاتی نساز
+- فعلاً migration پیچیده و نهایی نساز
+- فعلاً سیستم را بیش از حد بزرگ و پیچیده نکن
+- معماری انتخاب‌شده را تغییر نده
+- قبل از شروع، لیست فایل‌هایی که می‌سازی یا تغییر می‌دهی را نمایش بده
+- بعد از پایان، خلاصه کوتاه از کار انجام‌شده بده
+
+معماری و تکنولوژی ثابت:
+- نوع سیستم: Web-based
+- Backend: ASP.NET Core MVC
+- Language: C#
+- Database: PostgreSQL
+- Frontend: MVC Views + Bootstrap
+- Architecture style: Modular Monolith
+- Source control: Git
+
+نکات مهم کسب‌وکار:
+این سیستم برای شرکت تجارت مواد نفتی است و جریان اصلی آن این است:
+Contract → Platt’s/FX → Loading/Discharge → Ilinka Stock → Truck/Vessel Dispatch → Sales → Expenses → Ledger/P&L
+
+در آینده ممکن است شرکت بعضی بخش‌ها را تغییر دهد، پس ساختار باید قابل توسعه و قابل نگهداری باشد.
+
+قوانین مهم:
+- برای پول، نرخ، وزن، مقدار از decimal استفاده کن
+- هیچ float/double برای محاسبات مالی استفاده نکن
+- همه طراحی‌ها باید PostgreSQL-friendly باشند
+- ساختار پروژه باید تمیز و ماژولار بماند
+- package اضافی و تصادفی نصب نکن
+- فقط packageهایی را اضافه کن که واقعاً برای شروع لازم‌اند
+- فایل‌های بی‌ربط را دست نزن
+
+اکنون این کارها را انجام بده:
+
+1) اگر داخل workspace فولدر `src` وجود دارد، داخل آن یک پروژه ASP.NET Core MVC ایجاد کن با نام:
+`PTGOilSystem.Web`
+
+2) ساختار اولیه پروژه را تمیز کن و این پوشه‌ها را داخل پروژه ایجاد کن:
+- Controllers
+- Views
+- Models
+- Data
+- Services
+- Modules
+- Common
+- Configurations
+
+3) فایل‌های پایه لازم را آماده کن تا پروژه اجرا شود:
+- Program.cs
+- appsettings.json
+- appsettings.Development.json
+- یک HomeController ساده
+- یک Home/Index.cshtml ساده
+- Shared layout ساده
+- Bootstrap-ready basic layout
+
+4) اتصال اولیه PostgreSQL را آماده کن:
+- packageهای لازم و حداقلی برای EF Core + PostgreSQL را اضافه کن
+- یک ApplicationDbContext اولیه در پوشه Data بساز
+- Connection string را در appsettings قرار بده
+- فعلاً فقط ساختار اتصال را آماده کن
+- فعلاً migration نهایی و جدول‌های واقعی پیچیده نساز
+
+5) یک ساختار Domain Placeholder بساز برای ماژول‌های آینده:
+- Modules/Contracts
+- Modules/Pricing
+- Modules/Inventory
+- Modules/Dispatch
+- Modules/Sales
+- Modules/Expenses
+- Modules/Ledger
+- Modules/Admin
+
+در هر پوشه فقط فایل placeholder یا README کوتاه بگذار که هدف آن ماژول را مشخص کند.
+
+6) چند Model اولیه و خیلی ساده فقط به‌عنوان placeholder بساز:
+- Product
+- Company
+- Contract
+- DailyFxRate
+- DailyPlattsPrice
+- InventoryMovement
+- SalesTransaction
+- LedgerEntry
+- AppUser
+- Role
+
+مهم:
+- این Modelها کامل نباشند
+- فقط اسکلت اولیه و propertyهای اصلی و ساده داشته باشند
+- برای پول‌ها، نرخ‌ها، وزن‌ها و مقدارها از decimal استفاده کن
+- فعلاً وارد جزئیات پیچیده business rules نشو
+
+7) یک فایل README داخل src یا داخل پروژه ایجاد کن که توضیح بده:
+- این فقط اسکلت اولیه پروژه است
+- ماژول‌ها بعداً مرحله‌ای تکمیل می‌شوند
+- تغییرات آینده باید از طریق Change Policy مدیریت شوند
+
+8) اطمینان حاصل کن که پروژه build شود و بدون خطا بالا بیاید
+
+9) در پایان:
+- ساختار نهایی پروژه را نمایش بده
+- packageهای اضافه‌شده را نام ببر
+- فایل‌های ساخته‌شده را خلاصه کن
+- سپس متوقف شو
+
+دستورهای مهم برای کیفیت:
+- کد ساده، تمیز و قابل نگهداری باشد
+- از پیچیدگی غیرضروری جلوگیری کن
+- از naming واضح استفاده کن
+- توضیح کوتاه و مفید داخل فایل‌های placeholder بنویس
+- فعلاً روی هدف “شروع درست پروژه” تمرکز کن، نه “ساخت کامل سیستم”

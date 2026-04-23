@@ -3,20 +3,28 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: PTG Oil System API - oil trading management
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: dashboard
+  - name: products
+  - name: companies
+  - name: contracts
+  - name: prices
+  - name: inventory
+  - name: dispatch
+  - name: sales
+  - name: expenses
+  - name: ledger
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +32,763 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Dashboard KPIs and totals
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [dashboard]
+      summary: Recent activity feed
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityEntry"
+
+  /dashboard/sales-trend:
+    get:
+      operationId: getSalesTrend
+      tags: [dashboard]
+      summary: Daily sales trend (last 30 days)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SalesTrendPoint"
+
+  /dashboard/inventory-by-product:
+    get:
+      operationId: getInventoryByProduct
+      tags: [dashboard]
+      summary: Current inventory totals grouped by product
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InventoryByProduct"
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Product" }
+    post:
+      operationId: createProduct
+      tags: [products]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductInput" }
+      responses:
+        "200":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+  /products/{id}:
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OkResponse" }
+
+  /companies:
+    get:
+      operationId: listCompanies
+      tags: [companies]
+      parameters:
+        - in: query
+          name: kind
+          required: false
+          schema:
+            type: string
+            enum: [own, supplier, customer]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Company" }
+    post:
+      operationId: createCompany
+      tags: [companies]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CompanyInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Company" }
+  /companies/{id}:
+    delete:
+      operationId: deleteCompany
+      tags: [companies]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OkResponse" }
+
+  /contracts:
+    get:
+      operationId: listContracts
+      tags: [contracts]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Contract" }
+    post:
+      operationId: createContract
+      tags: [contracts]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ContractInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Contract" }
+  /contracts/{id}:
+    get:
+      operationId: getContract
+      tags: [contracts]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Contract" }
+    delete:
+      operationId: deleteContract
+      tags: [contracts]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OkResponse" }
+
+  /platts-prices:
+    get:
+      operationId: listPlattsPrices
+      tags: [prices]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/PlattsPrice" }
+    post:
+      operationId: createPlattsPrice
+      tags: [prices]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlattsPriceInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlattsPrice" }
+
+  /fx-rates:
+    get:
+      operationId: listFxRates
+      tags: [prices]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/FxRate" }
+    post:
+      operationId: createFxRate
+      tags: [prices]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FxRateInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FxRate" }
+
+  /inventory/movements:
+    get:
+      operationId: listInventoryMovements
+      tags: [inventory]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/InventoryMovement" }
+    post:
+      operationId: createInventoryMovement
+      tags: [inventory]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryMovementInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InventoryMovement" }
+
+  /dispatches:
+    get:
+      operationId: listDispatches
+      tags: [dispatch]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Dispatch" }
+    post:
+      operationId: createDispatch
+      tags: [dispatch]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DispatchInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Dispatch" }
+
+  /sales:
+    get:
+      operationId: listSales
+      tags: [sales]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Sale" }
+    post:
+      operationId: createSale
+      tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SaleInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Sale" }
+
+  /expenses:
+    get:
+      operationId: listExpenses
+      tags: [expenses]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Expense" }
+    post:
+      operationId: createExpense
+      tags: [expenses]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ExpenseInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Expense" }
+
+  /ledger:
+    get:
+      operationId: listLedgerEntries
+      tags: [ledger]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/LedgerEntry" }
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
+        status: { type: string }
+    OkResponse:
+      type: object
+      required: [ok]
+      properties:
+        ok: { type: boolean }
+
+    DashboardSummary:
+      type: object
+      required:
+        - totalContracts
+        - activeContracts
+        - totalSalesUsd
+        - totalExpensesUsd
+        - inventoryMt
+        - profitUsd
+      properties:
+        totalContracts: { type: integer }
+        activeContracts: { type: integer }
+        totalSalesUsd: { type: string, description: "decimal as string" }
+        totalExpensesUsd: { type: string }
+        inventoryMt: { type: string }
+        profitUsd: { type: string }
+
+    ActivityEntry:
+      type: object
+      required: [id, kind, title, subtitle, at]
+      properties:
+        id: { type: string }
+        kind:
+          type: string
+          enum: [contract, sale, dispatch, inventory, expense, price]
+        title: { type: string }
+        subtitle: { type: string }
+        at: { type: string, format: date-time }
+
+    SalesTrendPoint:
+      type: object
+      required: [date, amountUsd]
+      properties:
+        date: { type: string }
+        amountUsd: { type: string }
+
+    InventoryByProduct:
+      type: object
+      required: [productId, productName, quantityMt]
+      properties:
+        productId: { type: integer }
+        productName: { type: string }
+        quantityMt: { type: string }
+
+    Product:
+      type: object
+      required: [id, code, name, unit, createdAt]
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        name: { type: string }
+        unit: { type: string }
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    ProductInput:
+      type: object
+      required: [code, name, unit]
+      properties:
+        code: { type: string }
+        name: { type: string }
+        unit: { type: string }
+        notes: { type: string, nullable: true }
+
+    Company:
+      type: object
+      required: [id, name, kind, createdAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        kind:
+          type: string
+          enum: [own, supplier, customer]
+        country: { type: string, nullable: true }
+        contactPerson: { type: string, nullable: true }
+        contactPhone: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    CompanyInput:
+      type: object
+      required: [name, kind]
+      properties:
+        name: { type: string }
+        kind:
+          type: string
+          enum: [own, supplier, customer]
+        country: { type: string, nullable: true }
+        contactPerson: { type: string, nullable: true }
+        contactPhone: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+
+    Contract:
+      type: object
+      required:
+        - id
+        - contractNo
+        - supplierId
+        - productId
+        - quantityMt
+        - currency
+        - priceBasis
+        - status
+        - signedDate
+        - createdAt
+      properties:
+        id: { type: integer }
+        contractNo: { type: string }
+        supplierId: { type: integer }
+        supplierName: { type: string }
+        productId: { type: integer }
+        productName: { type: string }
+        quantityMt: { type: string }
+        currency: { type: string }
+        priceBasis: { type: string, description: "Platts index, fixed, formula" }
+        premiumUsd: { type: string }
         status:
           type: string
+          enum: [draft, active, completed, cancelled]
+        signedDate: { type: string }
+        loadingPort: { type: string, nullable: true }
+        dischargePort: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    ContractInput:
+      type: object
       required:
+        - contractNo
+        - supplierId
+        - productId
+        - quantityMt
+        - currency
+        - priceBasis
         - status
+        - signedDate
+      properties:
+        contractNo: { type: string }
+        supplierId: { type: integer }
+        productId: { type: integer }
+        quantityMt: { type: string }
+        currency: { type: string }
+        priceBasis: { type: string }
+        premiumUsd: { type: string, nullable: true }
+        status: { type: string, enum: [draft, active, completed, cancelled] }
+        signedDate: { type: string }
+        loadingPort: { type: string, nullable: true }
+        dischargePort: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
 
+    PlattsPrice:
+      type: object
+      required: [id, productId, productName, priceDate, priceUsd, createdAt]
+      properties:
+        id: { type: integer }
+        productId: { type: integer }
+        productName: { type: string }
+        priceDate: { type: string }
+        priceUsd: { type: string }
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    PlattsPriceInput:
+      type: object
+      required: [productId, priceDate, priceUsd]
+      properties:
+        productId: { type: integer }
+        priceDate: { type: string }
+        priceUsd: { type: string }
+        notes: { type: string, nullable: true }
+
+    FxRate:
+      type: object
+      required: [id, currency, rateDate, rateToUsd, createdAt]
+      properties:
+        id: { type: integer }
+        currency: { type: string }
+        rateDate: { type: string }
+        rateToUsd: { type: string }
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    FxRateInput:
+      type: object
+      required: [currency, rateDate, rateToUsd]
+      properties:
+        currency: { type: string }
+        rateDate: { type: string }
+        rateToUsd: { type: string }
+        notes: { type: string, nullable: true }
+
+    InventoryMovement:
+      type: object
+      required:
+        - id
+        - movementDate
+        - productId
+        - productName
+        - direction
+        - quantityMt
+        - location
+        - createdAt
+      properties:
+        id: { type: integer }
+        movementDate: { type: string }
+        productId: { type: integer }
+        productName: { type: string }
+        direction:
+          type: string
+          enum: [in, out]
+        quantityMt: { type: string }
+        location: { type: string }
+        contractId: { type: integer, nullable: true }
+        reference: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    InventoryMovementInput:
+      type: object
+      required: [movementDate, productId, direction, quantityMt, location]
+      properties:
+        movementDate: { type: string }
+        productId: { type: integer }
+        direction: { type: string, enum: [in, out] }
+        quantityMt: { type: string }
+        location: { type: string }
+        contractId: { type: integer, nullable: true }
+        reference: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+
+    Dispatch:
+      type: object
+      required:
+        - id
+        - dispatchNo
+        - dispatchDate
+        - mode
+        - productId
+        - productName
+        - quantityMt
+        - origin
+        - destination
+        - status
+        - createdAt
+      properties:
+        id: { type: integer }
+        dispatchNo: { type: string }
+        dispatchDate: { type: string }
+        mode:
+          type: string
+          enum: [truck, vessel]
+        productId: { type: integer }
+        productName: { type: string }
+        quantityMt: { type: string }
+        origin: { type: string }
+        destination: { type: string }
+        carrierName: { type: string, nullable: true }
+        vehicleRef: { type: string, nullable: true }
+        status:
+          type: string
+          enum: [planned, in_transit, delivered, cancelled]
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    DispatchInput:
+      type: object
+      required:
+        - dispatchNo
+        - dispatchDate
+        - mode
+        - productId
+        - quantityMt
+        - origin
+        - destination
+        - status
+      properties:
+        dispatchNo: { type: string }
+        dispatchDate: { type: string }
+        mode: { type: string, enum: [truck, vessel] }
+        productId: { type: integer }
+        quantityMt: { type: string }
+        origin: { type: string }
+        destination: { type: string }
+        carrierName: { type: string, nullable: true }
+        vehicleRef: { type: string, nullable: true }
+        status: { type: string, enum: [planned, in_transit, delivered, cancelled] }
+        notes: { type: string, nullable: true }
+
+    Sale:
+      type: object
+      required:
+        - id
+        - saleNo
+        - saleDate
+        - customerId
+        - customerName
+        - productId
+        - productName
+        - quantityMt
+        - unitPriceUsd
+        - totalUsd
+        - createdAt
+      properties:
+        id: { type: integer }
+        saleNo: { type: string }
+        saleDate: { type: string }
+        customerId: { type: integer }
+        customerName: { type: string }
+        productId: { type: integer }
+        productName: { type: string }
+        quantityMt: { type: string }
+        unitPriceUsd: { type: string }
+        totalUsd: { type: string }
+        currency: { type: string }
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    SaleInput:
+      type: object
+      required:
+        - saleNo
+        - saleDate
+        - customerId
+        - productId
+        - quantityMt
+        - unitPriceUsd
+        - currency
+      properties:
+        saleNo: { type: string }
+        saleDate: { type: string }
+        customerId: { type: integer }
+        productId: { type: integer }
+        quantityMt: { type: string }
+        unitPriceUsd: { type: string }
+        currency: { type: string }
+        notes: { type: string, nullable: true }
+
+    Expense:
+      type: object
+      required: [id, expenseDate, category, description, amountUsd, createdAt]
+      properties:
+        id: { type: integer }
+        expenseDate: { type: string }
+        category: { type: string }
+        description: { type: string }
+        amountUsd: { type: string }
+        contractId: { type: integer, nullable: true }
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    ExpenseInput:
+      type: object
+      required: [expenseDate, category, description, amountUsd]
+      properties:
+        expenseDate: { type: string }
+        category: { type: string }
+        description: { type: string }
+        amountUsd: { type: string }
+        contractId: { type: integer, nullable: true }
+        notes: { type: string, nullable: true }
+
+    LedgerEntry:
+      type: object
+      required: [id, entryDate, kind, description, debitUsd, creditUsd, createdAt]
+      properties:
+        id: { type: integer }
+        entryDate: { type: string }
+        kind:
+          type: string
+          enum: [sale, expense, adjustment]
+        description: { type: string }
+        debitUsd: { type: string }
+        creditUsd: { type: string }
+        reference: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }

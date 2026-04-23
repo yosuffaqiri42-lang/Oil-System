@@ -1,0 +1,316 @@
+from pathlib import Path
+
+content = """# پرامپت‌های فارسی برای پروژه PTG Oil System
+
+## پرامپت ۱: ساخت پوشه‌ها، فایل‌های مستندات، و اسکلت اولیه پروژه
+
+```text
+تو یک Solution Architect ارشد و دستیار ساخت ساختار پروژه هستی.
+
+وظیفه تو این است که فقط ساختار اولیه پروژه و فایل‌های مستندات را برای یک سیستم تحت وب مالی-عملیاتی تجارت مواد نفتی ایجاد کنی.
+
+مهم:
+- فعلاً منطق کامل سیستم را پیاده‌سازی نکن.
+- فعلاً migration دیتابیس نساز.
+- فعلاً صفحه‌های بزرگ و کامل UI نساز.
+- هیچ تمپلیت آماده و شلوغ شخص ثالث نصب نکن.
+- معماری انتخاب‌شده را تغییر نده.
+- فقط پوشه‌ها، فایل‌های شروع، و محتوای اولیه مفید و واقعی بساز.
+- اگر فایلی از قبل وجود دارد، با احتیاط آن را تکمیل کن و خرابش نکن.
+- قبل از ایجاد فایل‌ها، لیست کامل پوشه‌ها و فایل‌هایی که می‌سازی را نشان بده.
+- بعد از ساخت، خلاصه کوتاهی از چیزهایی که ساخته‌ای نمایش بده.
+
+زمینه پروژه:
+این نرم‌افزار برای یک شرکت تجارت نفت و گاز است که با قراردادها، قیمت Platt’s، نرخ ارز، Loading/Discharge، موجودی Ilinka، حمل با کشتی و موتر، فروش، مصارف، لجر، و سود و زیان محموله کار می‌کند.
+
+جریان اصلی کسب‌وکار:
+Contract → Platt’s/FX → Loading/Discharge → Ilinka Stock → Truck/Vessel Dispatch → Sales → Expenses → Ledger/P&L
+
+سیستم باید این ویژگی‌ها را داشته باشد:
+- تحت وب باشد
+- پایدار باشد
+- ماژولار باشد
+- برای چند شعبه و چند کشور قابل استفاده باشد
+- در محاسبات مالی و مقداری بسیار دقیق باشد
+- در آینده برای تغییرات جدید شرکت قابل توسعه باشد
+
+تکنولوژی‌های انتخاب‌شده:
+- Backend: ASP.NET Core MVC
+- Language: C#
+- Database: PostgreSQL
+- Frontend: MVC Views + Bootstrap
+- Architecture: Modular Monolith
+- Source Control: Git
+
+قوانین مهم سیستم:
+- برای تمام پول‌ها، نرخ‌ها، وزن‌ها و مقدارها از decimal/numeric استفاده شود
+- هرگز برای محاسبات مالی و مقداری از float/double استفاده نشود
+- هیچ Loading بدون Contract و Product ثبت نشود
+- هیچ Sale بیشتر از موجودی آزاد ثبت نشود
+- Platt’s و FX باید بر اساس تاریخ معامله خوانده شوند، نه تاریخ ورود
+- هر Shipment باید P&L مستقل و قابل ردیابی داشته باشد
+- تغییرات مهم باید قابل Audit باشند
+- تغییرات آینده کسب‌وکار باید با مستندسازی منظم مدیریت شوند
+
+اکنون این ساختار را دقیقاً داخل ریشه workspace فعلی ایجاد کن:
+
+ptg-oil-system/
+│
+├─ docs/
+│  ├─ 01-project-scope.md
+│  ├─ 02-business-flow.md
+│  ├─ 03-modules.md
+│  ├─ 04-system-rules.md
+│  ├─ 05-change-policy.md
+│  ├─ 06-database-plan.md
+│  ├─ 07-pages-list.md
+│  ├─ 08-phases.md
+│  └─ 09-prompts-for-ai.md
+│
+├─ db/
+│  ├─ schema-notes.md
+│  ├─ table-list.md
+│  └─ migration-notes.md
+│
+├─ prompts/
+│  ├─ prompt-backend.txt
+│  ├─ prompt-database.txt
+│  └─ prompt-ui.txt
+│
+├─ src/
+│
+├─ README.md
+├─ CHANGELOG.md
+├─ TODO.md
+└─ .gitignore
+
+برای هر فایل، محتوای اولیه مفید و واقعی ایجاد کن، به این صورت:
+
+1) README.md
+شامل:
+- نام پروژه
+- هدف پروژه
+- جریان کسب‌وکار
+- تکنولوژی‌ها
+- ماژول‌های اصلی
+- فازهای اولیه توسعه
+- توضیح اینکه این فقط اسکلت اولیه پروژه است و هنوز پیاده‌سازی کامل نیست
+
+2) CHANGELOG.md
+یک changelog تمیز بساز که شامل این‌ها باشد:
+- ثبت ایجاد اولیه scaffold
+- جای تاریخ
+- بخش Notes
+
+3) TODO.md
+یک لیست کار منظم بساز برای:
+- environment setup
+- ساخت پروژه MVC
+- اتصال PostgreSQL
+- master data
+- contracts
+- prices and FX
+- loading and inventory
+- sales and ledger
+- audit log
+- reports
+
+4) .gitignore
+یک gitignore استاندارد برای .NET + VS Code + فایل‌های اضافی سیستم‌عامل ایجاد کن.
+
+5) docs/01-project-scope.md
+بنویس:
+- سیستم چیست
+- چه مشکلاتی را حل می‌کند
+- در نسخه 1 چه چیزهایی داخل است
+- در نسخه 1 چه چیزهایی داخل نیست
+- توضیح بده که تغییرات آینده قابل انتظار است و باید با نظم مدیریت شود
+
+6) docs/02-business-flow.md
+جریان اصلی کار را واضح توضیح بده:
+Contract
+Platt’s / FX
+Loading / Discharge
+Ilinka Stock
+Truck / Vessel Dispatch
+Sales
+Expenses
+Ledger / Profit & Loss
+
+برای هر مرحله 2 تا 4 bullet کوتاه بنویس.
+
+7) docs/03-modules.md
+این ماژول‌ها را لیست و کوتاه توضیح بده:
+- Users & Roles
+- Products
+- Companies
+- Suppliers
+- Customers
+- Contracts
+- Contract Amendments
+- Platt’s Prices
+- FX Rates
+- Terminal Inventory
+- Loading Register
+- Truck Dispatch
+- Vessel / Shipment
+- Sales
+- Expense Rules
+- Expense Transactions
+- Ledger
+- Reports
+- Audit Log
+
+8) docs/04-system-rules.md
+قوانین روشن سیستم را بنویس:
+- decimal only برای پول، نرخ و وزن
+- workflow مبتنی بر contract-first
+- قوانین کنترل موجودی
+- قوانین تاریخ قیمت
+- ردیابی shipment
+- auditability
+- controlled modifications
+- no duplicated source of truth
+
+9) docs/05-change-policy.md
+یک ساختار منظم برای Change Request بنویس:
+- چرا تغییرات باید مستند شوند
+- تغییر چگونه درخواست شود
+- اثر تغییر چگونه بررسی شود
+- قبل از اجرا باید approval انجام شود
+- این template را حتماً داخل فایل بگذار:
+  - Change Request ID
+  - Date
+  - Requested By
+  - Module
+  - Current Behavior
+  - Requested Change
+  - Business Reason
+  - Impact on DB
+  - Impact on UI
+  - Impact on Reports
+  - Decision
+  - Notes
+
+10) docs/06-database-plan.md
+یک نقشه سطح‌بالا برای دیتابیس بنویس و جدول‌های اصلی را کوتاه توضیح بده:
+- products
+- companies
+- suppliers
+- customers
+- contracts
+- contract_amendments
+- contract_pricing_rules
+- daily_platts_prices
+- daily_fx_rates
+- terminals
+- storage_tanks
+- inventory_movements
+- vessels
+- shipments
+- trucks
+- truck_dispatches
+- sales_transactions
+- expense_rules
+- expense_transactions
+- ledger_entries
+- users
+- roles
+- audit_logs
+
+و ذکر کن که ستون‌های دقیق در فاز طراحی دیتابیس مشخص خواهند شد.
+
+11) docs/07-pages-list.md
+صفحه‌های اصلی سیستم را با هدف کوتاه برای هر کدام بنویس:
+- Dashboard
+- Contracts
+- Platt’s & FX
+- Terminal Inventory
+- Loading Register
+- Shipment / Voyage
+- Truck Freight
+- Sales
+- Expenses
+- Ledger & Settlement
+- Reports
+- Admin & Security
+
+12) docs/08-phases.md
+فازهای پیاده‌سازی را بنویس:
+Phase 1: Users, Products, Companies, Contracts, Platt’s, FX
+Phase 2: Loading, Terminal Inventory, Dispatch
+Phase 3: Sales, Expenses, Ledger, Reports
+
+برای هر فاز یک توضیح کوتاه هدف هم بنویس.
+
+13) docs/09-prompts-for-ai.md
+دستورهای قابل استفاده برای جلسات بعدی AI را بنویس:
+- معماری را حفظ کن
+- فایل‌های بی‌ربط را دست نزن
+- از decimal/numeric استفاده کن
+- قبل از اعمال تغییر، توضیح بده چه چیزی را می‌خواهی تغییر بدهی
+- کد را ساده، ماژولار و قابل نگهداری نگه دار
+- package اضافی و تصادفی نصب نکن
+- پایداری و سادگی را به پیچیدگی ترجیح بده
+
+14) db/schema-notes.md
+نکات کوتاه بنویس درباره:
+- PostgreSQL به‌عنوان منبع اصلی داده
+- استفاده از نوع‌های دقیق برای اعداد
+- integrity تراکنشی
+- schema مناسب برای audit
+- ملاحظات آینده برای index و reporting
+
+15) db/table-list.md
+جدول‌های اصلی را به‌صورت گروه‌بندی‌شده بنویس:
+- master data
+- contracts and pricing
+- inventory and logistics
+- sales and expenses
+- finance and audit
+
+16) db/migration-notes.md
+یادداشت کوتاه بنویس که:
+- migrationها بعداً ساخته می‌شوند
+- تغییرات schema باید review شوند
+- تغییرات تخریبی بدون approval مجاز نیست
+- قبل از تغییرات ساختاری backup لازم است
+
+17) prompts/prompt-backend.txt
+یک prompt قابل‌استفاده مجدد برای backend بساز که به AI بگوید:
+- فقط در چارچوب ASP.NET Core MVC کار کن
+- ساختار ماژولار را حفظ کن
+- با PostgreSQL سازگار بمان
+- برای مقادیر مالی از decimal استفاده کن
+- معماری را خراب نکن
+- قبل از ویرایش فایل‌ها، نام فایل‌های تحت تأثیر را لیست کن
+
+18) prompts/prompt-database.txt
+یک prompt قابل‌استفاده مجدد برای database بساز که به AI بگوید:
+- جدول‌ها را با دقت طراحی کن
+- در جاهای لازم normalization را رعایت کن
+- auditability را حفظ کن
+- تغییرات تخریبی خطرناک نده
+- قبل از تولید SQL، روابط را روشن توضیح بده
+
+19) prompts/prompt-ui.txt
+یک prompt قابل‌استفاده مجدد برای UI بساز که به AI بگوید:
+- صفحه‌ها ساده و تمیز باشند
+- usability برای کاربران عملیاتی در اولویت باشد
+- از پیچیدگی سنگین frontend پرهیز شود
+- فرم‌ها کوتاه و منظم باشند
+- از Bootstrap-compatible markup استفاده شود
+
+الزامات فرمت:
+- فایل‌های .md با Markdown تمیز نوشته شوند
+- فایل‌های .txt با متن ساده نوشته شوند
+- همه چیز مختصر، مفید و کاربردی باشد
+- متن‌ها به فارسی روشن نوشته شوند، اما نام جدول‌ها و ماژول‌های فنی در صورت نیاز به انگلیسی بمانند
+- از پیچیدگی غیرضروری دوری کن
+- فایل‌ها باید فوراً برای مالک پروژه‌ای که با AI پیش می‌رود قابل استفاده باشند
+
+در پایان:
+- همه پوشه‌ها و فایل‌ها را ایجاد کن
+- محتوا را داخلشان قرار بده
+- درخت نهایی ساخته‌شده را نمایش بده
+- سپس متوقف شو
