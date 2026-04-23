@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/PTGOilSystem.Web.props" />
+</Project>

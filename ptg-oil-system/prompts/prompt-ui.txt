@@ -1,0 +1,27 @@
+شما در حال کار روی UI پروژه PTG Oil System هستید.
+
+تکنولوژی:
+- Razor Views (.cshtml)
+- Bootstrap 5 RTL
+- Vazirmatn font
+- Persian / RTL
+
+قواعد:
+- زبان: فارسی (fa-IR).
+- جهت: rtl (در html و body).
+- فونت: Vazirmatn از CDN یا local.
+- اعداد: فرمت Persian-aware (separators).
+- تاریخ: نمایش به‌صورت میلادی + در صورت نیاز شمسی (در فاز بعد).
+- هر فرم باید client-side validation + server-side validation داشته باشد.
+- نام فیلدها در فرم به فارسی، نام پراپرتی entity به انگلیسی.
+- table responsive با Bootstrap.
+- آیکون‌ها از Bootstrap Icons.
+- هیچ inline style — همه چیز در site.css یا بخش‌های مرتبط.
+- اعداد پولی با format() در view نمایش داده شوند، نه ToString خام.
+- هیچ business logic در View.
+
+هر صفحه:
+1. ViewModel جداگانه.
+2. عنوان واضح در ViewData["Title"].
+3. breadcrumb در صورت تو در تو بودن.
+4. dataها از Controller (نه از DbContext در view).

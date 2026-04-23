@@ -1,26 +1,41 @@
 # PTG Oil System
 
-## Overview
+سیستم مالی-عملیاتی برای شرکت تجارت مواد نفتی.
 
-A web-based financial-operational management system for an oil & gas trading company. The app supports the full business flow:
+## دو پیاده‌سازی موازی در این workspace
 
-Contract → Platt's / FX → Loading / Discharge → Ilinka Stock → Truck / Vessel Dispatch → Sales → Expenses → Ledger / P&L
+به دلیل حساسیت پروژه و درخواست صریح کاربر برای پشته ASP.NET Core، در این workspace دو پیاده‌سازی وجود دارد:
 
-UI is in Persian (Farsi) with RTL layout. All money/quantity/rate values use decimal precision.
+### 1) ASP.NET Core MVC (پیاده‌سازی اصلی طبق پرامپت)
+- **مکان**: `ptg-oil-system/`
+- **پشته**: ASP.NET Core MVC (.NET 8) + C# + EF Core 8 + Npgsql + PostgreSQL + Razor + Bootstrap 5 RTL + Vazirmatn
+- **وضعیت**: Phase 1 (Scaffold) تکمیل شد:
+  - مستندات کامل (`docs/`, `db/`, `prompts/`, `README.md`, `CHANGELOG.md`, `TODO.md`)
+  - 29 entity در `src/PTGOilSystem.Web/Models/Entities/`
+  - `ApplicationDbContext` با مقادیر decimal/numeric دقیق
+  - migration اولیه ساخته و روی PostgreSQL اعمال شد
+  - layout RTL + Vazirmatn و صفحه Home/Dashboard اولیه
+- **دستورات**:
+  ```bash
+  export DOTNET_ROOT=$(readlink -f $(which dotnet) | xargs dirname)
+  export PATH="$PATH:$HOME/.dotnet/tools"
+  cd ptg-oil-system/src/PTGOilSystem.Web
+  dotnet build
+  dotnet ef migrations add <Name>
+  dotnet ef database update
+  dotnet run
+  ```
 
-## Stack
+### 2) React + Express پروتوتایپ اولیه (سازگار با Replit preview)
+- **مکان**: `artifacts/ptg-oil` و `artifacts/api-server`
+- **پشته**: React + Vite + Express + Drizzle + PostgreSQL
+- **وضعیت**: کامل و قابل اجرا در preview pane
+- این نسخه با قانون شماره ۱ پرامپت ASP.NET در تضاد است. حفظ شده فقط به‌عنوان پروتوتایپ بصری.
 
-- **Frontend**: React + Vite (`artifacts/ptg-oil`) — wouter router, TanStack Query, Tailwind, Vazirmatn font
-- **API**: Express 5 (`artifacts/api-server`) — Zod validation, Drizzle ORM
-- **Database**: PostgreSQL via Drizzle ORM (`lib/db`)
-- **Contract**: OpenAPI-first (`lib/api-spec/openapi.yaml`) → Orval codegen for React Query hooks (`lib/api-client-react`) and Zod schemas (`lib/api-zod`)
+## دیتابیس
+- جدول‌های EF Core (PascalCase): `Products`, `Companies`, `Contracts`, ...
+- جدول‌های Drizzle (snake_case قدیمی): `products`, `companies`, ...
+- هر دو در یک schema `public` کنار هم قرار دارند.
 
-## Modules
-
-Products, Companies (own/supplier/customer), Contracts, Platt's prices, FX rates, Inventory movements, Dispatches (truck/vessel), Sales, Expenses, Ledger, Dashboard.
-
-## Key Commands
-
-- `pnpm run typecheck` — full typecheck
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate hooks/schemas after editing OpenAPI
-- `pnpm --filter @workspace/db run push` — push DB schema changes
+## فازهای بعدی پروژه ASP.NET
+نگاه کنید به `ptg-oil-system/TODO.md` و `ptg-oil-system/docs/08-phases.md`.

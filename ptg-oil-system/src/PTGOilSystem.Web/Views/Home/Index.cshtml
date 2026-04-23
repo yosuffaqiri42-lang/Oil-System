@@ -1,0 +1,75 @@
+@model PTGOilSystem.Web.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "داشبورد";
+    var dbWarning = ViewData["DbWarning"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+        <h2 class="section-title">داشبورد عملیاتی</h2>
+        <div class="section-subtitle">نمای کلی از وضعیت قراردادها، فروش، موجودی و جریان مالی</div>
+    </div>
+    <div class="text-muted small">@DateTime.Now.ToString("yyyy/MM/dd HH:mm")</div>
+</div>
+
+@if (!string.IsNullOrEmpty(dbWarning))
+{
+    <div class="alert alert-warning small">
+        <i class="bi bi-exclamation-triangle ms-1"></i> @dbWarning
+        <div class="mt-1 text-muted">برای ایجاد جدول‌ها دستور <code>dotnet ef migrations add Initial</code> و سپس <code>dotnet ef database update</code> را اجرا کنید.</div>
+    </div>
+}
+
+<div class="row g-3">
+    @await Html.PartialAsync("_Kpi", new ViewDataDictionary(ViewData) {
+        { "Label", "قراردادهای فعال" }, { "Value", $"{Model.ActiveContractCount} / {Model.TotalContractCount}" }, { "Icon", "bi-file-earmark-text" }, { "Color", "primary" }
+    })
+    @await Html.PartialAsync("_Kpi", new ViewDataDictionary(ViewData) {
+        { "Label", "تعداد محصولات" }, { "Value", Model.ProductCount.ToString("N0") }, { "Icon", "bi-box-seam" }, { "Color", "info" }
+    })
+    @await Html.PartialAsync("_Kpi", new ViewDataDictionary(ViewData) {
+        { "Label", "تعداد فروش" }, { "Value", Model.SalesCount.ToString("N0") }, { "Icon", "bi-cart-check" }, { "Color", "success" }
+    })
+    @await Html.PartialAsync("_Kpi", new ViewDataDictionary(ViewData) {
+        { "Label", "تعداد محموله" }, { "Value", Model.ShipmentCount.ToString("N0") }, { "Icon", "bi-truck" }, { "Color", "warning" }
+    })
+</div>
+
+<div class="row g-3 mt-2">
+    @await Html.PartialAsync("_Kpi", new ViewDataDictionary(ViewData) {
+        { "Label", "موجودی ترمینل (MT)" }, { "Value", Model.TerminalStockMt.ToString("N4") }, { "Icon", "bi-database" }, { "Color", "secondary" }
+    })
+    @await Html.PartialAsync("_Kpi", new ViewDataDictionary(ViewData) {
+        { "Label", "کل فروش (USD)" }, { "Value", "$" + Model.TotalSalesUsd.ToString("N2") }, { "Icon", "bi-cash-coin" }, { "Color", "success" }
+    })
+    @await Html.PartialAsync("_Kpi", new ViewDataDictionary(ViewData) {
+        { "Label", "کل مصارف (USD)" }, { "Value", "$" + Model.TotalExpensesUsd.ToString("N2") }, { "Icon", "bi-receipt" }, { "Color", "danger" }
+    })
+    @await Html.PartialAsync("_Kpi", new ViewDataDictionary(ViewData) {
+        { "Label", "خالص (USD)" }, { "Value", "$" + Model.NetUsd.ToString("N2") }, { "Icon", "bi-graph-up-arrow" }, { "Color", Model.NetUsd >= 0 ? "success" : "danger" }
+    })
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h5 class="section-title mb-1">جریان کسب‌وکار</h5>
+        <div class="section-subtitle">گردش اصلی سیستم — هر مرحله در فاز بعدی فعال می‌شود.</div>
+        <div class="d-flex flex-wrap gap-2 small">
+            <span class="badge bg-primary">قرارداد</span>
+            <span class="text-muted">←</span>
+            <span class="badge bg-info">Platt's / FX</span>
+            <span class="text-muted">←</span>
+            <span class="badge bg-warning text-dark">بارگیری / تخلیه</span>
+            <span class="text-muted">←</span>
+            <span class="badge bg-secondary">موجودی Ilinka</span>
+            <span class="text-muted">←</span>
+            <span class="badge bg-warning text-dark">دسپچ موتر / کشتی</span>
+            <span class="text-muted">←</span>
+            <span class="badge bg-success">فروش</span>
+            <span class="text-muted">←</span>
+            <span class="badge bg-danger">مصارف</span>
+            <span class="text-muted">←</span>
+            <span class="badge bg-dark">دفتر کل / P&amp;L</span>
+        </div>
+    </div>
+</div>

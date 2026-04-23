@@ -1,0 +1,56 @@
+@{
+    var title = ViewData["Title"] as string ?? "PTG Oil System";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - PTG Oil System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary border-bottom mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-droplet-fill ms-2"></i>PTG Oil System
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMain">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">داشبورد</a></li>
+                        <li class="nav-item"><span class="nav-link text-white-50">قراردادها</span></li>
+                        <li class="nav-item"><span class="nav-link text-white-50">قیمت‌ها</span></li>
+                        <li class="nav-item"><span class="nav-link text-white-50">موجودی</span></li>
+                        <li class="nav-item"><span class="nav-link text-white-50">حمل و دسپچ</span></li>
+                        <li class="nav-item"><span class="nav-link text-white-50">فروش</span></li>
+                        <li class="nav-item"><span class="nav-link text-white-50">مصارف</span></li>
+                        <li class="nav-item"><span class="nav-link text-white-50">دفتر کل</span></li>
+                    </ul>
+                    <span class="navbar-text small">Phase 1 — Scaffold</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container-fluid pb-3">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top text-muted py-3 mt-4">
+        <div class="container-fluid d-flex justify-content-between small">
+            <div>&copy; @DateTime.Now.Year - PTG Oil System</div>
+            <div>ASP.NET Core MVC + PostgreSQL</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

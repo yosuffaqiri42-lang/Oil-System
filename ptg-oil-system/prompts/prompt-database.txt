@@ -1,0 +1,26 @@
+شما در حال کار روی schema و migrations پروژه PTG Oil System هستید.
+
+تکنولوژی:
+- PostgreSQL
+- EF Core 8 + Npgsql
+
+قواعد:
+- مبالغ پولی: numeric(18,4) — HasColumnType("numeric(18,4)").
+- وزن (MT): numeric(18,4).
+- نرخ ارز: numeric(18,6).
+- درصد: numeric(9,6).
+- تاریخ: timestamp with time zone (UTC).
+- Naming: PascalCase, جمع برای جدول، singular برای entity class.
+- FK: {Referenced}Id.
+- هر entity: CreatedAtUtc, UpdatedAtUtc, CreatedByUserId, UpdatedByUserId.
+- index روی FK، روی فیلدهای جستجوی پرکاربرد، unique روی کدهای تجاری.
+- index ترکیبی روی DailyPlattsPrices(ProductId, PriceDate) unique.
+- index ترکیبی روی DailyFxRates(BaseCurrency, QuoteCurrency, RateDate) unique.
+- soft delete استفاده نشود؛ به‌جای آن AuditLog.
+- migration name: {PhaseNumber}_{Description}.
+
+پیش از migration:
+1. تأیید کنید schema تغییر یافته در DbContext و entityها سازگار است.
+2. dotnet ef migrations add <Name>
+3. بازبینی فایل migration تولیدشده.
+4. dotnet ef database update.
